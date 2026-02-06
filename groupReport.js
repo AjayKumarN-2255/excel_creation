@@ -39,6 +39,24 @@ const Groupreports = [
                     { content: "Client feedback incorporated", value: -1 },
                     { content: "QA pending", value: -2 }
                 ]
+            },
+            {
+                projectId: { _id: "p2", name: "Landing Page Update" },
+                employeeId: { _id: "e2", name: "Bob" },
+                reviewerId: { _id: "r1", name: "Ajay" },
+                reviewMonth: "2026-01-01T00:00:00.000Z",
+                milestones: [
+                    { content: "Header redesign", value: 5 },
+                    { content: "CTA optimization", value: 6 }
+                ],
+                patternsToAddress: [
+                    { content: "Reduce CSS bloat", value: -2 },
+                    { content: "Fix mobile responsiveness", value: -1 }
+                ],
+                memos: [
+                    { content: "Client feedback incorporated", value: -1 },
+                    { content: "QA pending", value: -2 }
+                ]
             }
         ]
     },

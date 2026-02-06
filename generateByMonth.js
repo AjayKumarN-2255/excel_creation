@@ -154,10 +154,7 @@ function addOverAllMarkRow(worksheet, rowData) {
     overallRow.height = 28;
 }
 
-function addDataToSingleSheet(worksheet, report, index) {
-    /* ===============================
-           COLUMN WIDTHS (IMPORTANT: FIRST)
-        ================================ */
+function initialiseWorksheet(worksheet) {
     worksheet.columns = [
         { width: 50 }, { width: 20 },
         { width: 50 }, { width: 20 },
@@ -171,6 +168,14 @@ function addDataToSingleSheet(worksheet, report, index) {
             wrapText: true
         };
     });
+}
+
+function addDataToSingleSheet(worksheet, report, index) {
+    /* ===============================
+           COLUMN WIDTHS (IMPORTANT: FIRST)
+           for single value , this ok , for multiple in single array just init when initialise worksheet
+        ================================ */
+
 
     /* ===============================
        METADATA
@@ -189,7 +194,7 @@ function addDataToSingleSheet(worksheet, report, index) {
     addMetaRow(worksheet, "Reviewer", report.reviewerId?.name || "");
 
     addEmptyRow(worksheet);
-    addEmptyRow(worksheet);
+    // addEmptyRow(worksheet);
 
     /* ===============================
        HEADER
@@ -242,6 +247,7 @@ async function generateExcelReportGroupByMonth(allReports) {
     for (let index = 0; index < allReports.length; index++) {
         const monthlyReports = allReports[index].projects;
         const worksheet = workbook.addWorksheet(`Month-${allReports[index].month}`);
+        initialiseWorksheet(worksheet)
         for (let subIndex = 0; subIndex < monthlyReports.length; subIndex++) {
             const report = monthlyReports[subIndex];
             addDataToSingleSheet(worksheet, report, index);
